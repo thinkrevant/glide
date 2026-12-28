@@ -188,7 +188,7 @@ const ann=(n,i)=>i?(Math.pow(1+i,n)-1)/i:n;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // Monte Carlo: share e in equity, rest in debt; returns {on, short10}
 function odds(B,m,n,T,e,paths=20000){
- const r=rng(42),id=rm(DEBT),mu=Math.log(1+EQ_MU)/12,sd=EQ_VOL/Math.sqrt(12);let on=0,sh=0;
+ const r=rng(42),id=rm(DEBT),mu=(Math.log(1+EQ_MU)-EQ_VOL*EQ_VOL/2)/12,sd=EQ_VOL/Math.sqrt(12);let on=0,sh=0;
  for(let p=0;p<paths;p++){let d=B*(1-e),q=B*e;
   for(let k=0;k<n;k++){const u=r()||1e-9,v=r();const z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
    d=d*(1+id)+m*(1-e);q=q*Math.exp(mu+sd*z)+m*e}
