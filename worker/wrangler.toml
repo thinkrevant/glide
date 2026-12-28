@@ -1,0 +1,7 @@
+name = "glide-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROVIDER = "gemini"
+ALLOWED_ORIGIN = "https://thinkrevant.github.io"
